@@ -65,16 +65,19 @@ def main():
     del sample
 
     # Merge videos and produce output
-    logging.info(f"Joining ({len(video_list)}) video files")
+    logging.info(f"Joining [{len(video_list)}] video files")
+    count = 1
     try:
         output = cv2.VideoWriter(target_path, cv2.VideoWriter_fourcc(*'MPEG'), fps, resolution)
         for pth in video_list:
+            logging.info(f"Processing video [{count} / {len(video_list)}]")
             current = cv2.VideoCapture(pth)
             while current.isOpened():
                 r, frame = current.read()
                 if not r:
                     break
                 output.write(frame)
+            count += 1
 
         output.release()
 
