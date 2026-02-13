@@ -3,20 +3,13 @@ import sys
 import logging
 import re
 
-from moviepy import VideoFileClip, concatenate_videoclips
-
 # Define logger format
 logging.basicConfig(format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
     datefmt="%Y-%m-%d %I:%M:%S %p", level=logging.INFO)
 
 # Define current working directory and path to output file
 cwd = os.getcwd()
-tmp_target_path = os.path.join(cwd, 'temp_out.ts')
 target_path = os.path.join(cwd, 'out.ts')
-
-# Define output video codec
-# REF: https://zulko.github.io/moviepy/reference/reference/moviepy.video.VideoClip.VideoClip.html#moviepy.video.VideoClip.VideoClip.write_videofile
-codec = 'libx264'
 
 # Define number of cores for multithreding operation
 cores = os.cpu_count()
