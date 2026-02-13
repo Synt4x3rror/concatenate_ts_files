@@ -2,6 +2,7 @@ import os
 import sys
 import logging
 import re
+import cv2
 
 # Define logger format
 logging.basicConfig(format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
@@ -54,10 +55,28 @@ def main():
     # Identify list of files to be merged
     video_list = identify_video_files()
 
+    # Determine Bitrate and resolution from the 1st file -  Will be used to set output parameters
+    sample = cv2.VideoCapture(video_list[0])
+    resolution = (int(sample.get(cv2.CAP_PROP_FRAME_WIDTH)),
+                  int(sample.get(cv2.CAP_PROP_FRAME_HEIGHT)))
+    fps = sample.get(cv2.CAP_PROP_FPS)
+
+    sample.release()
+    del sample
+
     # Merge videos and produce output
     logging.info(f"Joining ({len(video_list)}) video files")
     try:
+        output = cv2.VideoWriter(target_path, cv2.VideoWriter_fourcc(*'MPEG'), fps, resolution)
+        for pth in video_list:
+            current = cv2.VideoCapture(pth)
+            while current.isOpened():
+                r, frame = current.read()
+                if not r:
+                    break
+                output.write(frame)
 
+        output.release()
 
     except Exception as e:
         logging.critical(f'An error has occurred while stitching videos in sequence: {repr(e)}')
