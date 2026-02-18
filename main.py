@@ -46,7 +46,14 @@ def identify_video_files():
     # Return a list of file paths in order to be stitched
     return [item['path'] for item in video_list]
 
-def main():
+def delete_src_videos(video_list):
+    for pth in video_list:
+        try:
+            os.remove(pth)
+        except Exception:
+            pass
+
+def main(src_delete=False):
     logging.info("Script run start")
 
     # Remove output file from last run if necessary
@@ -84,8 +91,12 @@ def main():
     except Exception as e:
         logging.critical(f'An error has occurred while stitching videos in sequence: {repr(e)}')
 
+    if(src_delete):
+        delete_src_videos(video_list)
+
     logging.info("Script Finished")
 
 
 if __name__ == "__main__":
-    main()
+    src_delete = bool(sys.argv[1])
+    main(src_delete)
