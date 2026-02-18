@@ -98,5 +98,5 @@ def main(src_delete=False):
 
 
 if __name__ == "__main__":
-    src_delete = bool(sys.argv[1])
+    src_delete = bool(sys.argv[1]) if len(sys.argv) > 1 else False
     main(src_delete)
