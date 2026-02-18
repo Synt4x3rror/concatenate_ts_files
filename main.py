@@ -57,7 +57,7 @@ def main():
     # Merge videos and produce output
     logging.info(f"Joining ({len(video_list)}) video files")
     try:
-
+        print('something')
 
     except Exception as e:
         logging.critical(f'An error has occurred while stitching videos in sequence: {repr(e)}')
