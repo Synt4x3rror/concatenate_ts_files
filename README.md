@@ -10,7 +10,7 @@ A simple script used to sequentially concatenate .ts video files located within 
 
 # Dependencies
 This script was developed using python version 3.14.2. Most dependencies are prebuild with this release, however prior to running this script you should install the following dependencies in your python environment:<br>
-- [OpenCV](pip install opencv-python) 
+- [OpenCV](https://pypi.org/project/opencv-python/) 
 
 # Execution
 Copy the [main.py](./main.py) file to a directory containing two or more .ts video files. Execute this script  and wait for it to finish.
