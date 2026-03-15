@@ -9,7 +9,7 @@ Version: 1.0.0
 A simple script used to sequentially concatenate .ts video files located within a directory. Script uses the last modified date of .ts files in a directory to determine the sequence in which the files will be concatenated. Concatenation is done using the python CV2 library.
 
 # Dependencies
-This script was developed using python version 3.14.2. Most dependencies are prebuild with this release, however prior to running this script you should install the following dependencies in your python environment:
+This script was developed using python version 3.14.2. Most dependencies are prebuild with this release, however prior to running this script you should install the following dependencies in your python environment:<br>
 - [OpenCV](pip install opencv-python) 
 
 # Execution
